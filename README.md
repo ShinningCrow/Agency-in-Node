@@ -106,9 +106,7 @@ agency
   )
   .then(async (response) => {
     for await (const part of response) {
-      if (part.choices[0].delta.content) {
-        process.stdout.write(part.choices[0].delta.content + "");
-      }
+      process.stdout.write(part);
     }
   });
 ```
