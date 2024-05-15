@@ -15,7 +15,8 @@ This has very basic agent capabilities, and is nowhere near as advanced as many 
 ```
 import "dotenv/config";
 import { Agency, Agent, Task, Tool } from "node-agency";
-import { Model } from "node-agency/models/openai";
+import { Model as OpenAIModel } from "node-agency/models/openai";
+import { Model as OllamaModel } from "node-agency/models/ollama";
 
 /* Create a simple tool */
 const SearchTool = async (searchTerms: string) => {
@@ -53,12 +54,15 @@ const researcher = Agent({
   role: "Senior Research Analyst",
   goal: "Uncover cutting-edge developments in AI and data science",
   tools: [searchTool],
-  // model: new Model() // You can also pass a model here
+  // model: new OpenAIModel() // You can also pass a model here
 });
 
 const writer = Agent({
   role: "Tech Content Strategis",
   goal: "Craft compelling content on tech advancements",
+  model: new OllamaModel({
+    model: "llama3",
+  }),
 });
 
 /* Create Tasks */
@@ -81,7 +85,7 @@ const summaryTask = Task({
 const agency = Agency({
   agents: [researcher, writer],
   tasks: [researchTask, summaryTask],
-  llm: new Model({
+  llm: new OpenAIModel({
     OPENAI_API_KEY: process.env.OPENAI_API_KEY || "",
     model: "gpt-3.5-turbo",
     parallelToolCalls: true,
@@ -151,13 +155,16 @@ agency
 ## Supported Models
 
 - OpenAI (Defaults to GPT 3.5-Turbo)
+- Ollama (Tools not supported yet)
 - More coming soon.
 
 ## Road Map
 
 - [x] Initial working release
 - [x] Self-Reflection
+- [x] Support Ollama Models / Open Source
+- [ ] Ollama Function Calling Support
+- [ ] Groq Support
 - [ ] Documention
-- [ ] Support Ollama Models / Open Source
 - [ ] Analytics
 - [ ] Chain of thought / Reasoning
