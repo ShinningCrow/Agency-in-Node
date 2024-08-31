@@ -56,7 +56,7 @@ const researcher = Agent({
 });
 
 const writer = Agent({
-  role: "Tech Content Strategis",
+  role: "Tech Content Strategist",
   goal: "Craft compelling content on tech advancements",
   model: new AgentModel({
     model: "claude-3-opus-20240229",
